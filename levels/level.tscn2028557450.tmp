@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://8ugf65wlwp7e"]
+
+[ext_resource type="PackedScene" uid="uid://5bviypwibfxw" path="res://scenes/player/player.tscn" id="1_80vhd"]
+[ext_resource type="Script" uid="uid://3sl808kq5mj5" path="res://scripts/levels/level_manager.gd" id="1_cwqvt"]
+[ext_resource type="PackedScene" uid="uid://d1t1q045pf68" path="res://scenes/background/parallax_starry_background_near.tscn" id="2_5mrsh"]
+[ext_resource type="PackedScene" uid="uid://cyqjexso3avck" path="res://scenes/weapons/pistol.tscn" id="3_cwqvt"]
+
+[node name="Level" type="Node" groups=["level"]]
+script = ExtResource("1_cwqvt")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ParallaxStarryBackground" parent="." instance=ExtResource("2_5mrsh")]
+visible = false
+
+[node name="Player" parent="." groups=["level"] instance=ExtResource("1_80vhd")]
+position = Vector2(472, 336)
+weapon_scene = ExtResource("3_cwqvt")
+
+[node name="PowerUpSpawnPoints" type="Node" parent="."]
+
+[node name="PowerUpSpawnMarker" type="Marker2D" parent="PowerUpSpawnPoints"]
+position = Vector2(899, 130)
+
+[node name="PowerUpSpawnTimer" type="Timer" parent="."]
+
+[node name="EnemiesSpawnPoints" type="Node" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(1240, 95)
+
+[node name="Marker2D2" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(1237, 617)
+
+[node name="Marker2D3" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(371, 679)
+
+[node name="Marker2D4" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(-146, 304)
+
+[node name="Marker2D5" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(371, -84)
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

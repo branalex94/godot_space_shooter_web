@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhb6mduyepik5"]
+
+[ext_resource type="Script" uid="uid://dl2k1bsmkfw5s" path="res://scripts/enemy/enemy_entity.gd" id="1_anpy6"]
+[ext_resource type="Shape2D" uid="uid://bgjgvjdc2hfy8" path="res://assets/shapes/rectangle_2d.tres" id="1_xp5k5"]
+[ext_resource type="Texture2D" uid="uid://di0qdmiahffpg" path="res://assets/enemies/ant_ish.png" id="2_utqn2"]
+[ext_resource type="PackedScene" uid="uid://dfcn4spvkm7ag" path="res://components/PlayerHealthComponent.tscn" id="4_u2ot0"]
+[ext_resource type="PackedScene" uid="uid://cgqi3rhbutfu4" path="res://components/health_bar.tscn" id="5_0ww4t"]
+
+[node name="EnemyEntity" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_anpy6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.5)
+shape = ExtResource("1_xp5k5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_utqn2")
+
+[node name="HealthComponent" parent="." instance=ExtResource("4_u2ot0")]
+
+[node name="HealthBar" parent="." instance=ExtResource("5_0ww4t")]
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 11.0
+offset_bottom = -14.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

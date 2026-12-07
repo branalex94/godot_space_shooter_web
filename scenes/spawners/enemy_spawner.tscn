@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhovfiak1xtvl"]
+
+[ext_resource type="Script" uid="uid://gj3aqx2g5vnd" path="res://scripts/spawners/enemy_spawner.gd" id="1_kbb3g"]
+
+[node name="EnemySpawner" type="Node"]
+script = ExtResource("1_kbb3g")
+
+[node name="EnemiesSpawnPoints" type="Node" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(1240, 95)
+
+[node name="Marker2D2" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(1237, 617)
+
+[node name="Marker2D3" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(371, 679)
+
+[node name="Marker2D4" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(-146, 304)
+
+[node name="Marker2D5" type="Marker2D" parent="EnemiesSpawnPoints"]
+position = Vector2(371, -84)
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://jaeaqnc32h5l"]
+
+[ext_resource type="Script" uid="uid://2tx2bnq3yyos" path="res://scripts/power_up/power_up.gd" id="1_pp1xf"]
+[ext_resource type="Shape2D" uid="uid://bgjgvjdc2hfy8" path="res://assets/shapes/rectangle_2d.tres" id="1_t4ikh"]
+
+[node name="PowerUp" type="Area2D"]
+script = ExtResource("1_pp1xf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = ExtResource("1_t4ikh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="DeactivationTimer" type="Timer" parent="."]
+
+[node name="DissapearTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

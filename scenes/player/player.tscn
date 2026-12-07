@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://5bviypwibfxw"]
+
+[ext_resource type="Texture2D" uid="uid://tm2olj58vjyy" path="res://assets/player/ship.png" id="1_4dohe"]
+[ext_resource type="Script" uid="uid://caomxj4amit53" path="res://scripts/player/player.gd" id="1_r66lb"]
+[ext_resource type="Shape2D" uid="uid://bgjgvjdc2hfy8" path="res://assets/shapes/rectangle_2d.tres" id="2_r66lb"]
+[ext_resource type="PackedScene" uid="uid://dfcn4spvkm7ag" path="res://components/PlayerHealthComponent.tscn" id="4_lvxji"]
+
+[node name="Player" type="Area2D" groups=["player"]]
+rotation = 1.5707964
+collision_mask = 10
+script = ExtResource("1_r66lb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.125, 1.25)
+texture = ExtResource("1_4dohe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2.5)
+shape = ExtResource("2_r66lb")
+
+[node name="BulletCooldownTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="HealthComponent" parent="." instance=ExtResource("4_lvxji")]

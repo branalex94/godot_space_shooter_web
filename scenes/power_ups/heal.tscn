@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://tn257h0v4can"]
+
+[ext_resource type="PackedScene" uid="uid://jaeaqnc32h5l" path="res://scenes/power_ups/power_up.tscn" id="1_032oo"]
+[ext_resource type="Script" uid="uid://bxw625nmkeeny" path="res://scripts/power_up/heal.gd" id="2_y6w16"]
+[ext_resource type="Texture2D" uid="uid://evuv4gj5qg1r" path="res://assets/power_up/heart.png" id="3_lbmbr"]
+
+[node name="Heal" instance=ExtResource("1_032oo")]
+script = ExtResource("2_y6w16")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("3_lbmbr")

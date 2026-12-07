@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmb5q1v1xs8o1"]
+
+[ext_resource type="Texture2D" uid="uid://biuat6gk21a3v" path="res://assets/bullet/base_bullet.png" id="1_fe3b8"]
+[ext_resource type="Script" uid="uid://kqlhkrm4xxha" path="res://scripts/weapons/weapon.gd" id="1_naxb2"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_naxb2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_fe3b8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-4, -6, 8, 8)
+
+[node name="CooldownTimer" type="Timer" parent="."]

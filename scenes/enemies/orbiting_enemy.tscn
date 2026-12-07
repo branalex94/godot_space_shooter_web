@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj3l6gw487q0e"]
+
+[ext_resource type="PackedScene" uid="uid://dhb6mduyepik5" path="res://scenes/enemies/enemy_entity.tscn" id="1_it0da"]
+[ext_resource type="Script" uid="uid://b4n7rw4o4juin" path="res://scripts/enemy/orbiting_enemy.gd" id="2_je2j8"]
+
+[node name="OrbitingEnemy" instance=ExtResource("1_it0da")]
+script = ExtResource("2_je2j8")

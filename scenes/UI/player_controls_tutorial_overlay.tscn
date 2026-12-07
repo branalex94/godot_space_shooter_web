@@ -1,0 +1,71 @@
+[gd_scene load_steps=5 format=3 uid="uid://da5ylwp04ytyo"]
+
+[ext_resource type="Script" uid="uid://cdiji1uc7u1vp" path="res://scripts/UI/tutorial_controls_container.gd" id="1_kbwxx"]
+
+[sub_resource type="Animation" id="Animation_kbwxx"]
+resource_name = "FadeOut"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8980392, 0.8980392, 0.8980392, 1), Color(0.8980392, 0.8980392, 0.8980392, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6yppn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_foxat"]
+_data = {
+&"FadeOut": SubResource("Animation_kbwxx"),
+&"RESET": SubResource("Animation_6yppn")
+}
+
+[node name="PlayerControlsTutorialOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kbwxx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_foxat")
+}
+
+[node name="AttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 424.0
+offset_right = 149.0
+offset_bottom = 447.0
+text = "Attack controls"
+
+[node name="MoveText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 464.0
+offset_right = 183.0
+offset_bottom = 487.0
+text = "Movement controls"
+
+[node name="TutorialFadeOutTimer" type="Timer" parent="."]
